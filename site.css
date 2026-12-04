@@ -28,3 +28,33 @@ h2{margin:0;letter-spacing:-.04em;font-size:clamp(24px,3vw,35px);font-weight:600
   .brand img { width: 26px; height: 26px; }
   .extension-link, .authors button { font-size: 12px; }
 }
+.detector-help {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  margin: 0 0 8px auto;
+}
+#help-button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--purple);
+  color: white;
+  font-weight: 650;
+}
+#help-card {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  width: min(270px, 75vw);
+  padding: 16px;
+  border: 1px solid #ddd3e7;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px #30273c20;
+  background: white;
+  font-size: 14px;
+}
+#help-card p { margin: 6px 0 0; }

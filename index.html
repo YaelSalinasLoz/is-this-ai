@@ -22,6 +22,13 @@
     <p>Check a photo for patterns associated with AI generation. Two models look at visual details and frequency patterns to reach a verdict.</p>
   </section>
   <section class="panel" aria-label="Photo analysis">
+    <div class="detector-help">
+      <button type="button" id="help-button" aria-label="About this detector" aria-expanded="false" aria-controls="help-card">?</button>
+      <aside id="help-card" aria-labelledby="help-title" hidden>
+        <strong id="help-title">About this detector</strong>
+        <p>Choose a photo or drag it into the upload area. The models run in your browser. A higher score means they found stronger signs of AI generation.</p>
+      </aside>
+    </div>
     <div id="picker" class="drop">
       <div class="photo-symbol" aria-hidden="true"><i></i></div>
       <h2>Choose a photo</h2><p>Drag a photo here or choose a file.</p>

@@ -104,3 +104,32 @@ document.addEventListener("keydown", e => {
     showProfiles(false);
   }
 });
+
+const helpButton = get("help-button");
+const helpGroup = helpButton.parentElement;
+let helpPinned = false;
+function showHelp(open) {
+  get("help-card").hidden = !open;
+  helpButton.setAttribute("aria-expanded", String(open));
+  if (!open) helpPinned = false;
+}
+helpGroup.addEventListener("pointerenter", event => {
+  if (event.pointerType === "mouse") showHelp(true);
+});
+helpGroup.addEventListener("pointerleave", () => {
+  if (!helpPinned && !helpButton.matches(":focus-visible")) showHelp(false);
+});
+helpButton.addEventListener("focus", () => showHelp(true));
+helpButton.addEventListener("click", () => {
+  helpPinned = !helpPinned;
+  showHelp(helpPinned);
+});
+helpGroup.addEventListener("focusout", event => {
+  if (!helpGroup.contains(event.relatedTarget)) showHelp(false);
+});
+document.addEventListener("pointerdown", event => {
+  if (!helpGroup.contains(event.target)) showHelp(false);
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") showHelp(false);
+});
