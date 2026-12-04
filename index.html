@@ -20,6 +20,7 @@
 <main class="wrap workspace">
   <section class="intro"><h1>Was this photo <em>made by AI?</em></h1>
     <p>Check a photo for patterns associated with AI generation. Two models look at visual details and frequency patterns to reach a verdict.</p>
+    <button class="demo-button" type="button" id="watch-demo" aria-haspopup="dialog" aria-controls="demo-dialog">Watch demo</button>
   </section>
   <section class="panel" aria-label="Photo analysis">
     <div class="detector-help">
@@ -46,6 +47,13 @@
     <p class="privacy">Your photo stays in your browser.</p>
   </section>
 </main>
+<dialog id="demo-dialog" aria-labelledby="demo-title">
+  <div class="demo-heading">
+    <h2 id="demo-title">Extension demo</h2>
+    <button type="button" id="close-demo" aria-label="Close demo" autofocus>×</button>
+  </div>
+  <video id="demo-video" preload="none" playsinline controls aria-label="Extension demonstration" src="./media/extension-demo.webm"></video>
+</dialog>
 <footer><div class="wrap">Universidad Panamericana <span>·</span> Results can be wrong.</div></footer>
 </body>
 </html>

@@ -133,3 +133,21 @@ document.addEventListener("pointerdown", event => {
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") showHelp(false);
 });
+
+const demoDialog = get("demo-dialog");
+const demoVideo = get("demo-video");
+get("watch-demo").addEventListener("click", () => {
+  demoDialog.showModal();
+  demoVideo.play().catch(() => { /* Playback can also be started with the video controls. */ });
+});
+get("close-demo").addEventListener("click", () => demoDialog.close());
+demoDialog.addEventListener("click", event => {
+  if (event.target !== demoDialog) return;
+  const bounds = demoDialog.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom) demoDialog.close();
+});
+demoDialog.addEventListener("close", () => {
+  demoVideo.pause();
+  demoVideo.currentTime = 0;
+});
