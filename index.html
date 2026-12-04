@@ -10,14 +10,16 @@
 <body>
 <header class="bar"><div class="wrap nav">
   <a class="brand" href="./"><img src="./icono128.png" alt="" width="34" height="34">Is this AI?</a>
-  <div class="authors"><button id="authors" aria-expanded="false" aria-controls="profiles">Authors</button>
-    <div class="profiles" id="profiles" hidden><a href="https://www.linkedin.com/in/emi-salinas" target="_blank" rel="noopener noreferrer">Emiliano Salinas</a><a href="https://www.linkedin.com/in/ximena-macias-mateos-8b7951260/" target="_blank" rel="noopener noreferrer">Ximena Macias</a></div>
-  </div>
+  <nav class="header-links" aria-label="Main navigation">
+    <a class="extension-link" href="https://github.com/YaelSalinasLoz/is-this-ai/releases/download/extension-v2.2.1/Is-this-AI-Chrome-2.2.1.zip">Download extension</a>
+    <div class="authors"><button id="authors" aria-expanded="false" aria-controls="profiles">Authors</button>
+      <div class="profiles" id="profiles" hidden><a href="https://www.linkedin.com/in/emi-salinas" target="_blank" rel="noopener noreferrer">Emiliano Salinas</a><a href="https://www.linkedin.com/in/ximena-macias-mateos-8b7951260/" target="_blank" rel="noopener noreferrer">Ximena Macias</a></div>
+    </div>
+  </nav>
 </div></header>
 <main class="wrap workspace">
   <section class="intro"><h1>Was this photo <em>made by AI?</em></h1>
     <p>Check a photo for patterns associated with AI generation. Two models look at visual details and frequency patterns to reach a verdict.</p>
-    <details><summary>How to read the score</summary><p>A higher AI signal score means the models found stronger signs of generation. A low-confidence verdict means the first model was uncertain. A real photo can trigger a false alarm.</p></details>
   </section>
   <section class="panel" aria-label="Photo analysis">
     <div id="picker" class="drop">
