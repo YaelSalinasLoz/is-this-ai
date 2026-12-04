@@ -4,8 +4,8 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Check a photo for signs of AI generation with two models that run in your browser.">
   <title>Is this AI? · Photo detector</title>
-  <link rel="icon" href="./icono128.png"><link rel="stylesheet" href="./site.css">
-  <script src="./site.js" defer></script>
+  <link rel="icon" href="./icono128.png"><link rel="stylesheet" href="./site.css?v=demo2">
+  <script src="./site.js?v=demo2" defer></script>
 </head>
 <body>
 <header class="bar"><div class="wrap nav">
@@ -20,7 +20,7 @@
 <main class="wrap workspace">
   <section class="intro"><h1>Was this photo <em>made by AI?</em></h1>
     <p>Check a photo for patterns associated with AI generation. Two models look at visual details and frequency patterns to reach a verdict.</p>
-    <button class="primary demo-button" type="button" id="watch-demo" aria-haspopup="dialog" aria-controls="demo-dialog">Watch demo</button>
+    <a class="primary demo-button" id="watch-demo" href="./media/demo-preview.mp4" aria-haspopup="dialog" aria-controls="demo-dialog">Watch demo</a>
   </section>
   <section class="panel" aria-label="Photo analysis">
     <div class="detector-help">
@@ -52,7 +52,14 @@
     <h2 id="demo-title">Extension demo</h2>
     <button type="button" id="close-demo" aria-label="Close demo" autofocus>×</button>
   </div>
-  <video id="demo-video" preload="none" playsinline controls aria-label="Extension demonstration" src="./media/extension-demo.webm"></video>
+  <video id="demo-video" preload="none" playsinline controls aria-label="Extension demonstration" poster="./media/demo-poster.jpg">
+    <source src="./media/demo-preview.mp4" type="video/mp4">
+    <source src="./media/extension-demo.webm" type="video/webm">
+  </video>
+  <div class="demo-footer">
+    <span id="demo-status" role="status"></span>
+    <a href="./media/demo-preview.mp4" target="_blank" rel="noopener">Open video directly</a>
+  </div>
 </dialog>
 <footer><div class="wrap">Universidad Panamericana <span>·</span> Results can be wrong.</div></footer>
 </body>

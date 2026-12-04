@@ -136,9 +136,26 @@ document.addEventListener("keydown", event => {
 
 const demoDialog = get("demo-dialog");
 const demoVideo = get("demo-video");
-get("watch-demo").addEventListener("click", () => {
+const demoStatus = get("demo-status");
+get("watch-demo").addEventListener("click", event => {
+  if (!demoDialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   demoDialog.showModal();
-  demoVideo.play().catch(() => { /* Playback can also be started with the video controls. */ });
+  event.preventDefault();
+  demoStatus.textContent = "Loading video…";
+  if (demoVideo.error) demoVideo.load();
+  demoVideo.play().catch(error => {
+    if (!demoDialog.open || error.name === "AbortError") return;
+    demoStatus.textContent = error.name === "NotAllowedError"
+      ? "Press play to start."
+      : "Video unavailable. Try the direct link.";
+  });
+});
+demoVideo.addEventListener("playing", () => { demoStatus.textContent = ""; });
+demoVideo.addEventListener("waiting", () => {
+  if (demoDialog.open && !demoVideo.paused) demoStatus.textContent = "Loading video…";
+});
+demoVideo.addEventListener("error", () => {
+  if (demoDialog.open) demoStatus.textContent = "Video unavailable. Try the direct link.";
 });
 get("close-demo").addEventListener("click", () => demoDialog.close());
 demoDialog.addEventListener("click", event => {
