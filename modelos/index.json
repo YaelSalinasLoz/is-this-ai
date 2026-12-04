@@ -1,0 +1,18 @@
+{
+  "a": {
+    "size": 114977108,
+    "sha256": "5af0ac9c2b2d956c86f794a2067497f5a7e8b8c98b44fb42e9e0e25cd638d3de",
+    "parts": [
+      "modelo_a.1.bin",
+      "modelo_a.2.bin"
+    ]
+  },
+  "b": {
+    "size": 117347294,
+    "sha256": "1b686e467c807de91799e072868cc212a84b7d4637c819541639aed00139c343",
+    "parts": [
+      "modelo_b.1.bin",
+      "modelo_b.2.bin"
+    ]
+  }
+}

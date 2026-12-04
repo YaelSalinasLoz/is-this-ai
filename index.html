@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Check a photo for signs of AI generation with two models that run in your browser.">
+  <title>Is this AI? · Photo detector</title>
+  <link rel="icon" href="./icono128.png"><link rel="stylesheet" href="./site.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+<header class="bar"><div class="wrap nav">
+  <a class="brand" href="./"><img src="./icono128.png" alt="" width="34" height="34">Is this AI?</a>
+  <div class="authors"><button id="authors" aria-expanded="false" aria-controls="profiles">Authors</button>
+    <div class="profiles" id="profiles" hidden><a href="https://www.linkedin.com/in/emi-salinas" target="_blank" rel="noopener noreferrer">Emiliano Salinas</a><a href="https://www.linkedin.com/in/ximena-macias-mateos-8b7951260/" target="_blank" rel="noopener noreferrer">Ximena Macias</a></div>
+  </div>
+</div></header>
+<main class="wrap workspace">
+  <section class="intro"><h1>Was this photo <em>made by AI?</em></h1>
+    <p>Check a photo for patterns associated with AI generation. Two models look at visual details and frequency patterns to reach a verdict.</p>
+    <details><summary>How to read the score</summary><p>A higher AI signal score means the models found stronger signs of generation. A low-confidence verdict means the first model was uncertain. A real photo can trigger a false alarm.</p></details>
+  </section>
+  <section class="panel" aria-label="Photo analysis">
+    <div id="picker" class="drop">
+      <div class="photo-symbol" aria-hidden="true"><i></i></div>
+      <h2>Choose a photo</h2><p>Drag a photo here or choose a file.</p>
+      <button id="choose" class="primary">Upload photo</button>
+      <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+      <small>JPG, PNG or WebP · Up to 32 MiB</small>
+    </div>
+    <div id="active" hidden>
+      <div class="preview"><img id="photo" alt="Selected photo"><button id="remove" title="Remove photo" aria-label="Remove photo">×</button></div>
+      <div aria-live="polite" role="status"><p class="caption" id="phase"></p><h2 id="verdict"></h2></div>
+      <progress id="progress" max="100" aria-label="Analysis progress"></progress>
+      <p id="message"></p><div class="score" id="score-row" hidden>AI signal score<strong id="score"></strong></div>
+      <button id="retry" class="primary" hidden>Try again</button>
+    </div>
+    <p class="privacy">Your photo stays in your browser.</p>
+  </section>
+</main>
+<footer><div class="wrap">Universidad Panamericana <span>·</span> Results can be wrong.</div></footer>
+</body>
+</html>

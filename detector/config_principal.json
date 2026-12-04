@@ -1,0 +1,10 @@
+{
+  "metodo": "cascada_promedio",
+  "modelo_a": "modelo_a.onnx",
+  "modelo_b": "modelo_b.onnx",
+  "umbral_real_a": 0.0421,
+  "umbral_ia_a": 0.6145,
+  "umbral_promedio": 0.155,
+  "voto_a": 0.217,
+  "voto_b": 0.205
+}
